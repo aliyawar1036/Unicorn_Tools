@@ -23,9 +23,10 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
       {/* Articles Grid */}
       <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
         {BLOG_POSTS.map((post) => (
-          <article
+          <a
             key={post.slug}
-            onClick={() => onNavigate(`/blog/${post.slug}`)}
+            href={`/blog/${post.slug}`}
+            onClick={(event) => { event.preventDefault(); onNavigate(`/blog/${post.slug}`); }}
             className="p-6 rounded-2xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-500 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group shadow-xs"
           >
             <div className="space-y-3">
@@ -54,7 +55,7 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
                 <ArrowRight className="w-3.5 h-3.5" />
               </span>
             </div>
-          </article>
+          </a>
         ))}
       </div>
 
