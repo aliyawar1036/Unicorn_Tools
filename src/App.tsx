@@ -542,8 +542,104 @@ function AppContent() {
 
     if (currentPath === '/tools/image-size-checker') {
       return (
-        <div className="py-8 px-4">
+        <div className="py-8 px-4 space-y-14">
           <ImageSizeChecker />
+
+          <article className="max-w-4xl mx-auto space-y-10 text-slate-700 dark:text-slate-300">
+            <header className="space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                Free Online Image Size Checker
+              </h2>
+              <p className="leading-relaxed">
+                Check an image's file size, pixel dimensions, aspect ratio, format, and megapixels with UnicornTools. Upload a JPG, PNG, or WebP image to inspect its technical details and view possible optimization scenarios. Analysis runs in your browser, without uploading the selected image to a UnicornTools processing server.
+              </p>
+            </header>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                What does an image size checker measure?
+              </h2>
+              <p className="leading-relaxed">
+                Image size can refer to several different measurements. File size describes how much storage the image uses, usually shown in KB or MB. Pixel dimensions describe its width and height, such as 1920 × 1080 pixels. Aspect ratio expresses the relationship between those dimensions, while megapixels represent the total number of pixels divided by one million.
+              </p>
+              <p className="leading-relaxed">
+                These measurements are related but not interchangeable. Two images can have identical pixel dimensions and very different file sizes because of differences in format, image detail, and compression.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                How to check image dimensions and file size
+              </h2>
+              <ol className="list-decimal pl-6 space-y-2 leading-relaxed">
+                <li>Choose a JPG, PNG, or WebP image from your device, or drag it into the upload area.</li>
+                <li>Review the file weight, exact width and height in pixels, aspect ratio, image format, and megapixel count.</li>
+                <li>Copy the metrics to your clipboard or save a technical analysis report as a TXT file.</li>
+                <li>Review the estimated optimization scenarios if you want to explore ways to reduce the file size.</li>
+              </ol>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Understand the image optimization estimates
+              </h2>
+              <p className="leading-relaxed">
+                After analyzing an image, the checker displays illustrative scenarios such as converting to WebP, balanced JPEG compression, or resizing larger images to a maximum dimension of 1200 pixels before compression. The available scenarios depend on the source format and dimensions.
+              </p>
+              <p className="leading-relaxed">
+                These figures are forecasts, not measured results or guarantees. Actual output size depends on the image, encoder, quality settings, and processing method. Use the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-compressor">image compressor</a> or <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-converter">image format converter</a> to process a file and inspect its real output size.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Why image dimensions and aspect ratio matter
+              </h2>
+              <p className="leading-relaxed">
+                Websites and online forms may specify both a maximum file size and required pixel dimensions. Aspect ratio helps describe the shape of an image: for example, 16:9 is a wide landscape shape, while 1:1 is square. Meeting a file-size limit alone does not ensure that an image has the correct dimensions or proportions.
+              </p>
+              <p className="leading-relaxed">
+                If you need to change width or height, use the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-resizer">online image resizer</a>. Check the destination's instructions before submitting an image.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Supported image formats
+              </h2>
+              <p className="leading-relaxed">
+                The checker accepts JPG/JPEG, PNG, and WebP images. It reads their dimensions and file metadata in the browser. The analysis report includes the filename, file size in bytes and readable units, pixel dimensions, aspect ratio, format, megapixels, and estimated optimization scenarios.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Frequently asked questions
+              </h2>
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">How can I check an image's size in KB?</h3>
+                  <p className="leading-relaxed">Upload the image to see its file weight in readable units and its exact byte count. The checker also reports its pixel dimensions and format.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">What is the difference between image file size and dimensions?</h3>
+                  <p className="leading-relaxed">File size measures storage space, while dimensions measure width and height in pixels. Changing one does not always change the other in a predictable way.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">What does aspect ratio mean?</h3>
+                  <p className="leading-relaxed">Aspect ratio is the proportional relationship between an image's width and height, commonly written as 16:9, 4:3, or 1:1.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Are the compression savings exact?</h3>
+                  <p className="leading-relaxed">No. The checker provides estimates based on example optimization scenarios. Actual file size and savings can differ when you process the image.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Are my images uploaded to a server?</h3>
+                  <p className="leading-relaxed">No. Image metadata inspection takes place locally in your browser on your device, rather than uploading the selected image to a UnicornTools processing server.</p>
+                </div>
+              </div>
+            </section>
+          </article>
         </div>
       );
     }
