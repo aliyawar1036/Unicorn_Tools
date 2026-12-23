@@ -101,12 +101,12 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
         <div className="max-w-4xl mx-auto text-center space-y-6 px-4">
           {/* Headline */}
           <h1 className="text-4xl sm:text-5xl lg:text-6xl font-extrabold text-[#111827] dark:text-white tracking-tight leading-[1.12] text-balance">
-            Your Everyday Tools, All in One Place
+            Free Online Image Compressor, Resizer & Converter
           </h1>
 
           {/* Supporting text */}
           <p className="text-base sm:text-lg text-[#64748B] dark:text-slate-300 max-w-2xl mx-auto leading-relaxed">
-            Compress, resize and convert images with simple, free online tools. Fast, secure and ready whenever you need them.
+            Compress images to target KB sizes, resize pixel dimensions, convert JPG, PNG and WebP, and inspect files in your browser.
           </p>
 
           {/* Large, Elegant Search Bar */}
@@ -168,7 +168,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
             <span className="text-slate-300 dark:text-slate-700">·</span>
             <div className="flex items-center gap-1.5">
               <CheckCircle className="w-4 h-4 text-violet-600" />
-              <span>100% Free forever</span>
+              <span>Free browser-based tools</span>
             </div>
           </div>
         </div>
@@ -314,7 +314,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
               Zero Server Uploads
             </h3>
             <p className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed">
-              Files are processed in temporary browser memory. Your private photos never leave your device and cannot be accessed by anyone else.
+              Files are processed in temporary browser memory. The image-processing workflow runs in your browser without uploading selected images to UnicornTools servers.
             </p>
           </div>
 
@@ -323,10 +323,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
               <Zap className="w-5 h-5" />
             </div>
             <h3 className="text-base font-bold text-[#111827] dark:text-white">
-              Hardware Accelerated
+              Local Image Processing
             </h3>
             <p className="text-xs text-[#64748B] dark:text-slate-400 leading-relaxed">
-              Leverage your local CPU and GPU for instant calculations without upload wait times or backend network queues.
+              Use your device to process selected images locally, without waiting for a file upload to a compression server.
             </p>
           </div>
 

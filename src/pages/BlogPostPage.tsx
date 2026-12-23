@@ -1,5 +1,5 @@
 import React from 'react';
-import { ArrowLeft, Clock, Calendar, Zap, ArrowRight, Share2 } from 'lucide-react';
+import { ArrowLeft, Clock, Zap, ArrowRight } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogData';
 import { AdSlot } from '../components/AdSlot';
 
@@ -29,11 +29,18 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate }) 
 
   const recommendedTool = post.slug === 'how-to-check-image-dimensions-and-file-size'
     ? { path: '/tools/image-size-checker', label: 'Open Image Size Checker' }
-    : post.slug === 'how-to-convert-png-to-jpg-without-surprises'
+    : ['jpg-vs-png-vs-webp', 'how-to-convert-png-to-jpg-without-surprises'].includes(post.slug)
       ? { path: '/tools/image-converter', label: 'Open Image Converter' }
-      : post.slug === 'how-to-compress-images-for-a-website'
-        ? { path: '/tools/batch-image-compressor', label: 'Open Batch Image Compressor' }
-        : { path: '/tools/image-compressor', label: 'Open Image Compressor' };
+      : post.slug === 'how-to-resize-an-image-for-an-online-form'
+        ? { path: '/tools/image-resizer', label: 'Open Image Resizer' }
+        : ['how-to-prepare-images-for-website-uploads', 'how-to-compress-images-for-a-website'].includes(post.slug)
+          ? { path: '/tools/batch-image-compressor', label: 'Open Batch Image Compressor' }
+          : { path: '/tools/image-compressor', label: 'Open Image Compressor' };
+
+  const relatedPosts = BLOG_POSTS
+    .filter((candidate) => candidate.slug !== post.slug && candidate.category === post.category)
+    .concat(BLOG_POSTS.filter((candidate) => candidate.slug !== post.slug && candidate.category !== post.category))
+    .slice(0, 3);
 
   return (
     <article className="max-w-3xl mx-auto px-4 py-12 space-y-8">
@@ -118,6 +125,18 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate }) 
           </div>
         </section>
       )}
+
+      <section className="space-y-4">
+        <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">Related Image Guides</h2>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+          {relatedPosts.map((related) => (
+            <a key={related.slug} href={'/blog/' + related.slug} onClick={(event) => { event.preventDefault(); onNavigate('/blog/' + related.slug); }} className="p-4 rounded-xl border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">
+              <span className="text-xs font-semibold text-indigo-600 dark:text-indigo-400">{related.category}</span>
+              <span className="mt-1 block text-sm font-semibold text-slate-900 dark:text-white">{related.title}</span>
+            </a>
+          ))}
+        </div>
+      </section>
 
       {/* Recommended Tool Callout */}
       <div className="p-6 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/80 space-y-3">

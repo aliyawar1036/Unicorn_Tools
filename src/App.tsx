@@ -30,8 +30,8 @@ import { SessionHistoryDrawer } from './components/SessionHistoryDrawer';
 // Meta definitions for SEO per route
 const PAGE_TITLES: Record<string, { title: string; desc: string }> = {
   '/': {
-    title: 'UnicornTools — Everyday Tools. Made Simple.',
-    desc: 'Free, secure, and private online tools to compress, resize, and convert images directly in your browser. Zero server uploads, lightning fast, and 100% free.',
+    title: 'Free Online Image Compressor, Resizer & Converter — UnicornTools',
+    desc: 'Compress images to target KB sizes, resize pixel dimensions, convert JPG, PNG, and WebP, and inspect image details with free browser-based tools.',
   },
   '/tools': {
     title: 'All Online Image Utilities — UnicornTools',
@@ -71,7 +71,7 @@ const PAGE_TITLES: Record<string, { title: string; desc: string }> = {
   },
   '/blog': {
     title: 'Guides & Tutorials — UnicornTools',
-    desc: 'Helpful tutorials on compressing images to 100 KB, resizing for web forms, WebP format benefits, and Core Web Vitals.',
+    desc: 'Practical guides to image compression, resizing, file formats, checking image dimensions, and preparing images for websites.'
   },
   '/privacy-policy': {
     title: 'Privacy Policy — UnicornTools',
