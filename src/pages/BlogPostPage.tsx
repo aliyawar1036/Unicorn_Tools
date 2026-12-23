@@ -27,6 +27,14 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate }) 
     );
   }
 
+  const recommendedTool = post.slug === 'how-to-check-image-dimensions-and-file-size'
+    ? { path: '/tools/image-size-checker', label: 'Open Image Size Checker' }
+    : post.slug === 'how-to-convert-png-to-jpg-without-surprises'
+      ? { path: '/tools/image-converter', label: 'Open Image Converter' }
+      : post.slug === 'how-to-compress-images-for-a-website'
+        ? { path: '/tools/batch-image-compressor', label: 'Open Batch Image Compressor' }
+        : { path: '/tools/image-compressor', label: 'Open Image Compressor' };
+
   return (
     <article className="max-w-3xl mx-auto px-4 py-12 space-y-8">
       {/* Back button */}
@@ -122,10 +130,10 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate }) 
         </p>
         <button
           type="button"
-          onClick={() => onNavigate('/tools/image-compressor')}
+          onClick={() => onNavigate(recommendedTool.path)}
           className="mt-2 px-4 py-2 text-xs font-bold text-white bg-indigo-600 hover:bg-indigo-700 active:bg-indigo-800 rounded-lg transition-colors inline-flex items-center gap-1.5 shadow-sm"
         >
-          <span>Open Image Compressor</span>
+          <span>{recommendedTool.label}</span>
           <ArrowRight className="w-3.5 h-3.5" />
         </button>
       </div>
