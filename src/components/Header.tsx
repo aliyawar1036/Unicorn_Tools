@@ -55,10 +55,11 @@ export const Header: React.FC<HeaderProps> = ({
             {navLinks.map((link) => {
               const isActive = currentPath === link.path;
               return (
-                <button
+                <a
                   key={link.path}
-                  type="button"
-                  onClick={() => handleLinkClick(link.path)}
+                  href={link.path}
+                  onClick={(event) => { event.preventDefault(); handleLinkClick(link.path); }}
+                  aria-current={isActive ? 'page' : undefined}
                   className={`relative py-1 text-xs sm:text-sm font-medium whitespace-nowrap shrink-0 transition-colors hover:text-indigo-600 dark:hover:text-indigo-400 ${
                     isActive
                       ? 'text-indigo-600 dark:text-indigo-400 font-semibold'
@@ -69,7 +70,7 @@ export const Header: React.FC<HeaderProps> = ({
                   {isActive && (
                     <span className="absolute bottom-0 inset-x-0 h-0.5 bg-indigo-600 dark:bg-indigo-400 rounded-full" />
                   )}
-                </button>
+                </a>
               );
             })}
           </nav>
@@ -148,18 +149,19 @@ export const Header: React.FC<HeaderProps> = ({
       {mobileMenuOpen && (
         <div className="md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-[#0B0F19] px-4 py-4 space-y-1.5">
           {navLinks.map((link) => (
-            <button
+            <a
               key={link.path}
-              type="button"
-              onClick={() => handleLinkClick(link.path)}
-              className={`w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
+              href={link.path}
+              onClick={(event) => { event.preventDefault(); handleLinkClick(link.path); }}
+              aria-current={currentPath === link.path ? 'page' : undefined}
+              className={`block w-full text-left px-3 py-2.5 rounded-xl text-sm font-medium transition-colors ${
                 currentPath === link.path
                   ? 'bg-indigo-50 dark:bg-indigo-950/50 text-indigo-600 dark:text-indigo-400 font-semibold'
                   : 'text-slate-700 dark:text-slate-200 hover:bg-slate-100 dark:hover:bg-slate-800'
               }`}
             >
               {link.label}
-            </button>
+            </a>
           ))}
           <div className="pt-3 mt-2 border-t border-slate-100 dark:border-slate-800 flex flex-col gap-2">
             <button

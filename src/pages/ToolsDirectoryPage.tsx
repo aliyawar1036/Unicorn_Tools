@@ -102,9 +102,10 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({ onNaviga
             bg: 'bg-indigo-50 border-indigo-100',
           };
           return (
-            <div
+            <a
               key={tool.id}
-              onClick={() => onNavigate(tool.path)}
+              href={tool.path}
+              onClick={(event) => { event.preventDefault(); onNavigate(tool.path); }}
               className="group cursor-pointer bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 rounded-2xl p-6 shadow-xs hover:border-indigo-500 hover:shadow-md transition-all flex flex-col justify-between"
             >
               <div className="space-y-4">
@@ -125,7 +126,7 @@ export const ToolsDirectoryPage: React.FC<ToolsDirectoryPageProps> = ({ onNaviga
                 <span>Launch Tool</span>
                 <ArrowRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
               </div>
-            </div>
+            </a>
           );
         })}
       </div>

@@ -209,9 +209,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
             };
 
             return (
-              <div
+              <a
                 key={tool.id}
-                onClick={() => handleToolClick(tool.path, tool.slug)}
+                href={tool.path}
+                onClick={(event) => { event.preventDefault(); handleToolClick(tool.path, tool.slug); }}
                 className="group cursor-pointer bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-slate-800 rounded-2xl p-6 shadow-xs hover:border-indigo-300 dark:hover:border-indigo-800 hover:shadow-md transition-all flex flex-col justify-between"
               >
                 <div className="space-y-4">
@@ -234,7 +235,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
                   <span>Open Tool</span>
                   <ChevronRight className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                 </div>
-              </div>
+              </a>
             );
           })}
         </div>
@@ -454,9 +455,10 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
 
         <div className="grid grid-cols-1 md:grid-cols-3 gap-5">
           {BLOG_POSTS.slice(0, 3).map((post) => (
-            <article
+            <a
               key={post.slug}
-              onClick={() => onNavigate(`/blog/${post.slug}`)}
+              href={`/blog/${post.slug}`}
+              onClick={(event) => { event.preventDefault(); onNavigate(`/blog/${post.slug}`); }}
               className="p-5 rounded-2xl bg-white dark:bg-[#111827] border border-[#E2E8F0] dark:border-slate-800 hover:border-indigo-300 dark:hover:border-indigo-800 hover:shadow-md transition-all cursor-pointer flex flex-col justify-between group shadow-xs"
             >
               <div className="space-y-2.5">
@@ -476,7 +478,7 @@ export const HomePage: React.FC<HomePageProps> = ({ onNavigate, onOpenSearch }) 
                   Read &rarr;
                 </span>
               </div>
-            </article>
+            </a>
           ))}
         </div>
       </section>

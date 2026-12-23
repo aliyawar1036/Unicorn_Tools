@@ -12,6 +12,7 @@ import { ContactPage } from './pages/ContactPage';
 import { FAQPage } from './pages/FAQPage';
 import { BlogPage } from './pages/BlogPage';
 import { BlogPostPage } from './pages/BlogPostPage';
+import { BLOG_POSTS } from './data/blogData';
 import { PrivacyPolicyPage } from './pages/PrivacyPolicyPage';
 import { TermsPage } from './pages/TermsPage';
 import { DisclaimerPage } from './pages/DisclaimerPage';
@@ -136,24 +137,57 @@ function AppContent() {
     return () => window.removeEventListener('popstate', handlePopState);
   }, []);
 
-  // Update dynamic document title and meta description
+  // Keep search metadata aligned with the URL currently rendered by the SPA.
+  // The canonical is created at runtime so every route has its own self-referencing URL.
   useEffect(() => {
-    const meta = PAGE_TITLES[currentPath] || {
-      title: 'UnicornTools — Everyday Tools. Made Simple.',
-      desc: 'Free, private, and fast online utility suite for image compression, resizing, and format conversion.',
+    const routePath = currentPath || '/';
+    const pageMeta = PAGE_TITLES[routePath];
+    const blogPost = routePath.startsWith('/blog/')
+      ? BLOG_POSTS.find((post) => post.slug === routePath.slice('/blog/'.length))
+      : undefined;
+    const isKnownRoute = Boolean(pageMeta || blogPost);
+    const title = blogPost
+      ? `${blogPost.title} | UnicornTools`
+      : pageMeta?.title || 'Page not found | UnicornTools';
+    const description = blogPost?.description
+      || pageMeta?.desc
+      || 'The page you requested could not be found on UnicornTools.';
+
+    document.title = title;
+
+    const upsertMeta = (selector: string, value: string) => {
+      let element = document.head.querySelector<HTMLMetaElement>(selector);
+      if (!element) {
+        element = document.createElement('meta');
+        const match = selector.match(/\[(name|property)="([^"]+)"\]/);
+        if (match) element.setAttribute(match[1], match[2]);
+        document.head.appendChild(element);
+      }
+      element.setAttribute('content', value);
     };
 
-    if (currentPath.startsWith('/blog/') && currentPath !== '/blog') {
-      const slug = currentPath.replace('/blog/', '');
-      document.title = `${slug.replace(/-/g, ' ').toUpperCase()} — UnicornTools`;
-    } else {
-      document.title = meta.title;
+    upsertMeta('meta[name="description"]', description);
+    upsertMeta('meta[name="robots"]', isKnownRoute ? 'index, follow, max-image-preview:large' : 'noindex, follow');
+
+    const canonicalUrl = `${window.location.origin}${routePath === '/' ? '/' : routePath}`;
+    let canonical = document.head.querySelector<HTMLLinkElement>('link[rel="canonical"]');
+    if (isKnownRoute) {
+      if (!canonical) {
+        canonical = document.createElement('link');
+        canonical.rel = 'canonical';
+        document.head.appendChild(canonical);
+      }
+      canonical.href = canonicalUrl;
+    } else if (canonical) {
+      canonical.remove();
     }
 
-    const metaDesc = document.querySelector('meta[name="description"]');
-    if (metaDesc) {
-      metaDesc.setAttribute('content', meta.desc);
-    }
+    upsertMeta('meta[property="og:title"]', title);
+    upsertMeta('meta[property="og:description"]', description);
+    upsertMeta('meta[property="og:url"]', canonicalUrl);
+    upsertMeta('meta[property="og:type"]', blogPost ? 'article' : 'website');
+    upsertMeta('meta[name="twitter:title"]', title);
+    upsertMeta('meta[name="twitter:description"]', description);
   }, [currentPath]);
 
   const navigate = (path: string) => {
