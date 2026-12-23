@@ -140,7 +140,7 @@ export const BLOG_POSTS: BlogPost[] = [
       'Check 3: Name your files for SEO before uploading. Avoid generic camera names like "IMG_4920.jpg". Instead, use descriptive, hyphenated file names such as "ceramic-coffee-mug-minimalist.webp". Search engines use file names as contextual signals.',
       'Check 4: Use Batch Compression for galleries. When updating an e-commerce catalog or photo portfolio, use the UnicornTools Batch Image Compressor to process all product shots simultaneously in one browser tab.',
     ],
-  },,
+  },
   {
     "slug": "how-to-check-image-dimensions-and-file-size",
     "title": "How to Check Image Dimensions, File Size, and Format Before Uploading",
