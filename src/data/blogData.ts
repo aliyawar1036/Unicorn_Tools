@@ -16,6 +16,66 @@ export const BLOG_POSTS: BlogPost[] = [
       'Step 2: Use Target Size compression. In UnicornTools Image Compressor, choose the "100 KB" preset or enter 100 in the custom target input. Our browser-based engine runs an iterative binary-search optimization loop to find the exact quality balance that meets the threshold while preserving facial details and text clarity.',
       'Step 3: Verify the output file size. Always inspect the resulting file before uploading. Ensure that text on certificates or national IDs remains crisp and sharp under 100% zoom.',
     ],
+    sections: [
+      {
+        heading: 'Why online forms reject large image files',
+        paragraphs: [
+          'Application websites often set a maximum upload size for profile photos, signatures, scanned documents, or identity images. The limit is a file-size rule, not a pixel-dimension rule. A photo can have the correct dimensions and still be too large in kilobytes.',
+          'A modern phone photo may contain far more pixels and image detail than an application form needs. Reducing dimensions can therefore help, but only change the width and height when the portal allows it or provides its own requirements.'
+        ]
+      },
+      {
+        heading: 'How to compress an image to 100 KB with UnicornTools',
+        paragraphs: [
+          'Open the UnicornTools Image Compressor and choose a JPG, PNG, or WebP image from your device. The compressor accepts these three formats and processes the selected image in your browser.',
+          'Choose Target Size, keep the unit set to KB, and select the 100 KB preset. You can also enter 100 as a custom target. Review the selected output format before processing, because some portals accept only particular formats.',
+          'After processing, download the result and check its actual file size. Do not rely only on the preset you selected: the upload portal may define its limit differently, and its own instructions take priority.'
+        ]
+      },
+      {
+        heading: 'What if the image is still too large?',
+        paragraphs: [
+          'Start by checking the portal requirements for both file size and image dimensions. If dimensions are specified, use the Image Resizer to create the required width and height while keeping the aspect ratio where possible, then compress the resized image.',
+          'If the portal accepts JPG, JPG is often a practical choice for photographs. PNG is useful when transparency or crisp graphic edges matter. WebP can produce compact files, but use it only when the destination accepts WebP.',
+          'Avoid repeatedly lowering quality without checking the preview. Very aggressive compression can make small text, signatures, and facial details difficult to read.'
+        ]
+      },
+      {
+        heading: 'Check the downloaded file before uploading',
+        paragraphs: [
+          'Confirm the downloaded file opens correctly, has the required format, and meets the portal’s size and dimension rules. On Windows, right-click the file and choose Properties to inspect its size. On a phone, open the file details or information panel.',
+          'For identity documents and application photos, inspect the result at normal viewing size and zoom in on important details. Keep your original file until the portal confirms that the upload has been accepted.'
+        ]
+      },
+      {
+        heading: 'Does UnicornTools upload or store my photo?',
+        paragraphs: [
+          'The Image Compressor is designed to process supported images locally in your browser rather than sending the image to a remote compression server. This can reduce the need to share personal photos with an external service, but you should still use a trusted device and browser when handling sensitive documents.'
+        ]
+      }
+    ],
+    faqs: [
+      {
+        question: 'Can I compress a JPG image to 100 KB?',
+        answer: 'Yes. Open the Image Compressor, select your JPG, choose Target Size, and select the 100 KB preset. Download the result and verify its file size before uploading.'
+      },
+      {
+        question: 'Can I compress a PNG or WebP image to 100 KB?',
+        answer: 'The compressor supports JPG, PNG, and WebP input. Choose the target size and an output format accepted by the website where you plan to upload the image.'
+      },
+      {
+        question: 'Will compressing an image change its dimensions?',
+        answer: 'Compression and resizing are different operations. Check the downloaded image dimensions and the portal instructions. If dimensions must change, use the Image Resizer as a separate step.'
+      },
+      {
+        question: 'Why does a website reject an image that is under 100 KB?',
+        answer: 'The website may also enforce dimensions, file type, or a different interpretation of the kilobyte limit. Check the exact upload instructions and verify the file details.'
+      },
+      {
+        question: 'Will the photo lose quality?',
+        answer: 'Some compression can reduce image detail. Review the preview and avoid using a file if important text, facial details, or a signature becomes difficult to read.'
+      }
+    ]
   },
   {
     slug: 'how-to-resize-an-image-for-an-online-form',

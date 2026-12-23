@@ -67,7 +67,7 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate }) 
 
       <AdSlot placement="content-inline" />
 
-      {/* Content paragraphs */}
+      {/* Article introduction */}
       <div className="space-y-6 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
         {post.content.map((paragraph, idx) => (
           <p key={idx} className="leading-relaxed">
@@ -75,6 +75,41 @@ export const BlogPostPage: React.FC<BlogPostPageProps> = ({ slug, onNavigate }) 
           </p>
         ))}
       </div>
+
+      {/* Structured article sections */}
+      {post.sections?.map((section) => (
+        <section key={section.heading} className="space-y-4">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            {section.heading}
+          </h2>
+          <div className="space-y-4 text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+            {section.paragraphs.map((paragraph, idx) => (
+              <p key={idx}>{paragraph}</p>
+            ))}
+          </div>
+        </section>
+      ))}
+
+      {/* Frequently asked questions */}
+      {post.faqs && post.faqs.length > 0 && (
+        <section className="space-y-5">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white tracking-tight">
+            Frequently Asked Questions
+          </h2>
+          <div className="space-y-4">
+            {post.faqs.map((faq) => (
+              <div key={faq.question} className="space-y-1.5">
+                <h3 className="text-base font-semibold text-slate-900 dark:text-white">
+                  {faq.question}
+                </h3>
+                <p className="text-sm sm:text-base text-slate-700 dark:text-slate-300 leading-relaxed">
+                  {faq.answer}
+                </p>
+              </div>
+            ))}
+          </div>
+        </section>
+      )}
 
       {/* Recommended Tool Callout */}
       <div className="p-6 rounded-2xl bg-indigo-50/70 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800/80 space-y-3">

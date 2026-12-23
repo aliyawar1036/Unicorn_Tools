@@ -73,6 +73,8 @@ export interface BlogPost {
   publishedDate: string;
   category: string;
   content: string[];
+  sections?: { heading: string; paragraphs: string[] }[];
+  faqs?: { question: string; answer: string }[];
 }
 
 export interface CookiePreferences {
