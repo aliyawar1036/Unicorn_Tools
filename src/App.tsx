@@ -318,8 +318,118 @@ function AppContent() {
 
     if (currentPath === '/tools/image-resizer') {
       return (
-        <div className="py-8 px-4">
+        <div className="py-8 px-4 space-y-14">
           <ImageResizer />
+
+          <article className="max-w-4xl mx-auto space-y-10 text-slate-700 dark:text-slate-300">
+            <header className="space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                Free Online Image Resizer
+              </h2>
+              <p className="leading-relaxed">
+                Resize JPG, PNG, and WebP images by entering the pixel width and height you need. UnicornTools includes an aspect-ratio lock to help preserve image proportions, plus ready-made dimensions for common screen, social, and web uses. Image resizing runs locally in your browser.
+              </p>
+            </header>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Resize an image by pixels
+              </h2>
+              <p className="leading-relaxed">
+                Pixel dimensions describe an image's width and height. For example, an image that is 1280 × 720 pixels is 1280 pixels wide and 720 pixels tall. Enter the dimensions required by your website, application form, or design. You can keep the original proportions with the aspect-ratio lock, or unlock it when you intentionally need custom proportions.
+              </p>
+              <p className="leading-relaxed">
+                When the aspect ratio is locked, changing the width or height calculates the other dimension from the uploaded image's original proportions. Unlocking the ratio allows the width and height to be adjusted independently, but stretching an image to unrelated proportions can make people and objects look distorted.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Common image size presets
+              </h2>
+              <p className="leading-relaxed">
+                Choose a preset as a starting point instead of entering both dimensions manually. Available presets include:
+              </p>
+              <ul className="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>Full HD:</strong> 1920 × 1080 pixels for 16:9 desktop and web visuals.</li>
+                <li><strong>HD / YouTube Thumbnail:</strong> 1280 × 720 pixels for a 16:9 thumbnail layout.</li>
+                <li><strong>Web Banner / Open Graph:</strong> 1200 × 630 pixels for common link preview artwork.</li>
+                <li><strong>Square / Avatar:</strong> 600 × 600 pixels for square profile images and icons.</li>
+                <li><strong>Passport / ID:</strong> 600 × 600 pixels as a square starting point; always check the exact dimensions and file rules of the issuing authority.</li>
+                <li><strong>Story / Reel / Mobile:</strong> 1080 × 1920 pixels for a vertical 9:16 layout.</li>
+              </ul>
+              <p className="leading-relaxed">
+                Presets set the output dimensions; they do not guarantee that every platform or authority will accept the result. Check the destination's current requirements before uploading.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                How to resize an image online
+              </h2>
+              <ol className="list-decimal pl-6 space-y-2 leading-relaxed">
+                <li>Upload a JPG, PNG, or WebP image from your device, or drag it into the upload area.</li>
+                <li>Enter the required width and height in pixels, or choose one of the preset dimensions.</li>
+                <li>Keep Maintain Aspect Ratio enabled to preserve the original proportions, or unlock it for custom proportions.</li>
+                <li>Choose JPEG, WebP, or PNG as the output format and adjust the quality setting where applicable.</li>
+                <li>Select Apply New Dimensions, review the resized preview and output details, then download the result.</li>
+              </ol>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Image resizing and image compression are different
+              </h2>
+              <p className="leading-relaxed">
+                Resizing changes pixel dimensions, while compression focuses on reducing the amount of data in the file. Resizing can also affect file size, but it is not the same as targeting a specific number of KB. If a website specifies both dimensions and a maximum file size, meet the pixel requirements first and then check whether further compression is needed.
+              </p>
+              <p className="leading-relaxed">
+                To reduce an image's file size to a KB target, use the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-compressor">online image compressor</a>. For a walkthrough, see our <a className="text-indigo-600 dark:text-indigo-400 underline" href="/blog/how-to-resize-an-image-for-an-online-form">guide to resizing an image for an online form</a>.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Choose an output format
+              </h2>
+              <ul className="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>JPEG:</strong> a common choice for photographs and broad compatibility.</li>
+                <li><strong>PNG:</strong> useful for graphics and images that need transparency.</li>
+                <li><strong>WebP:</strong> a modern format that can produce compact images; confirm that your destination supports it.</li>
+              </ul>
+              <p className="leading-relaxed">
+                The output format and quality setting can affect the final file size and appearance. Review the preview before using the downloaded image.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Frequently asked questions
+              </h2>
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Can I resize an image to an exact pixel size?</h3>
+                  <p className="leading-relaxed">Yes. Enter the width and height in pixels or select a preset, then apply the new dimensions. Check the output dimensions before downloading.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">How do I resize an image without stretching it?</h3>
+                  <p className="leading-relaxed">Keep Maintain Aspect Ratio enabled. The resizer calculates the other dimension based on the original image proportions when you change its width or height.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Which image formats can I resize?</h3>
+                  <p className="leading-relaxed">The tool accepts JPG, PNG, and WebP images and lets you choose JPEG, PNG, or WebP for the output.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Will resizing always reduce the file size?</h3>
+                  <p className="leading-relaxed">Not necessarily. The output size also depends on the image content, output format, and quality setting. Check the resulting file size after resizing.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Are my images uploaded to a server?</h3>
+                  <p className="leading-relaxed">The image resizing operation runs in your browser on your device rather than sending the selected image to a UnicornTools processing server.</p>
+                </div>
+              </div>
+            </section>
+          </article>
         </div>
       );
     }
