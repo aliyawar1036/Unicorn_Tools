@@ -221,8 +221,97 @@ function AppContent() {
 
     if (currentPath === '/tools/image-compressor') {
       return (
-        <div className="py-8 px-4">
+        <div className="py-8 px-4 space-y-14">
           <ImageCompressor />
+
+          <article className="max-w-4xl mx-auto space-y-10 text-slate-700 dark:text-slate-300">
+            <header className="space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                Free Online Image Compressor
+              </h2>
+              <p className="leading-relaxed">
+                Reduce the file size of JPG, PNG, and WebP images with UnicornTools. Choose a target size in KB or MB, or adjust image quality manually. Your selected image is processed in your browser, so you can optimize a file without sending it to a compression server.
+              </p>
+            </header>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Compress an image to 50 KB, 100 KB, 200 KB, or a custom size
+              </h2>
+              <p className="leading-relaxed">
+                Some application forms, websites, and online services set a maximum file size for photo uploads. Use the target-size presets to create a smaller image, or enter a custom limit that matches the website’s instructions. After compression, check the displayed output size and inspect the preview before downloading.
+              </p>
+              <p className="leading-relaxed">
+                A target is a requested file-size limit, not a promise that every image can reach that size at every quality level. Images with complex detail may need more compression, and an extremely small target can reduce clarity. If the tool reports a limitation, review the result rather than submitting an unreadable image.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                How to use the image compressor
+              </h2>
+              <ol className="list-decimal pl-6 space-y-2 leading-relaxed">
+                <li>Select a JPG, PNG, or WebP image from your device, or drag it into the upload area.</li>
+                <li>Choose a target size such as 100 KB, or switch to quality mode to adjust compression manually.</li>
+                <li>Select the output format if needed, then review the before-and-after preview.</li>
+                <li>Download the compressed image and confirm that its size and format meet your destination’s requirements.</li>
+              </ol>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Image compression vs. image resizing
+              </h2>
+              <p className="leading-relaxed">
+                Compression reduces the amount of data needed to store an image. Resizing changes its pixel width and height. These are different operations: a photo can have small dimensions but still have a large file size, or large dimensions and a relatively compact file.
+              </p>
+              <p className="leading-relaxed">
+                If an upload form specifies pixel dimensions as well as a maximum file size, resize the image to the required dimensions first and then compress it. Use our <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-resizer">free online image resizer</a> for dimension changes.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Which image format should you choose?
+              </h2>
+              <ul className="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>JPG:</strong> commonly suitable for photographs and widely accepted by upload forms.</li>
+                <li><strong>PNG:</strong> useful for graphics, sharp edges, and images that need transparency.</li>
+                <li><strong>WebP:</strong> can provide compact image files, but check that the destination website supports it.</li>
+              </ul>
+              <p className="leading-relaxed">
+                The best format depends on the image and where you plan to use it. Always follow the upload destination’s accepted file types.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Frequently asked questions
+              </h2>
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Is this image compressor free?</h3>
+                  <p className="leading-relaxed">Yes. You can use the browser-based compressor without creating an account or paying for a subscription.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Can I compress an image to exactly 100 KB?</h3>
+                  <p className="leading-relaxed">Choose the 100 KB target preset or enter a custom target. The achievable result depends on the source image and compression limits, so check the final file size after processing. Read our <a className="text-indigo-600 dark:text-indigo-400 underline" href="/blog/how-to-compress-an-image-to-100-kb">step-by-step guide to compressing an image to 100 KB</a>.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Does compressing an image reduce its dimensions?</h3>
+                  <p className="leading-relaxed">No. Compression changes file size; it does not normally change the image’s pixel dimensions. Use the image resizer when you need different width or height values.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Are my images uploaded to a server?</h3>
+                  <p className="leading-relaxed">The compression operation runs locally in your browser. Your selected image is processed on your device rather than uploaded to a UnicornTools compression server.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Why does the result look less clear?</h3>
+                  <p className="leading-relaxed">Smaller file sizes can require stronger compression, which may reduce detail. Compare the preview and choose a less aggressive target when image clarity is more important than file size.</p>
+                </div>
+              </div>
+            </section>
+          </article>
         </div>
       );
     }
