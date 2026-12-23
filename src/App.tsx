@@ -204,7 +204,7 @@ function AppContent() {
       } else if (routePath.startsWith('/tools/')) {
         breadcrumbItems.push({ name: 'All Tools', url: window.location.origin + '/tools' });
         breadcrumbItems.push({
-          name: pageMeta?.title.replace(/\\s*[—|]\\s*UnicornTools$/, '') || 'Image Tool',
+          name: pageMeta?.title.replace(' — UnicornTools', '').replace(' | UnicornTools', '') || 'Image Tool',
           url: canonicalUrl,
         });
       } else if (routePath === '/blog') {
@@ -214,7 +214,7 @@ function AppContent() {
         breadcrumbItems.push({ name: blogPost.title, url: canonicalUrl });
       } else if (routePath !== '/') {
         breadcrumbItems.push({
-          name: pageMeta?.title.replace(/\\s*[—|]\\s*UnicornTools$/, '') || 'Page',
+          name: pageMeta?.title.replace(' — UnicornTools', '').replace(' | UnicornTools', '') || 'Page',
           url: canonicalUrl,
         });
       }
