@@ -1,6 +1,7 @@
 import React from 'react';
-import { ArrowRight, BookOpen, Clock, Calendar } from 'lucide-react';
+import { ArrowRight, Clock } from 'lucide-react';
 import { BLOG_POSTS } from '../data/blogData';
+import { TOOLS } from '../data/toolsData';
 import { AdSlot } from '../components/AdSlot';
 
 interface BlogPageProps {
@@ -58,6 +59,21 @@ export const BlogPage: React.FC<BlogPageProps> = ({ onNavigate }) => {
           </a>
         ))}
       </div>
+
+      <section className="space-y-5">
+        <div className="space-y-2">
+          <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">Try the Image Tools</h2>
+          <p className="text-sm text-slate-600 dark:text-slate-400">Put the techniques in these guides into practice with the matching browser-based utility.</p>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-3">
+          {TOOLS.map((tool) => (
+            <a key={tool.id} href={tool.path} onClick={(event) => { event.preventDefault(); onNavigate(tool.path); }} className="flex items-center justify-between gap-3 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-indigo-400 transition-colors">
+              <span className="text-sm font-semibold text-slate-800 dark:text-slate-100">{tool.name}</span>
+              <ArrowRight className="w-4 h-4 shrink-0 text-indigo-600 dark:text-indigo-400" />
+            </a>
+          ))}
+        </div>
+      </section>
 
       <AdSlot placement="content-inline" />
     </div>
