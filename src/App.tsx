@@ -188,6 +188,74 @@ function AppContent() {
     upsertMeta('meta[property="og:type"]', blogPost ? 'article' : 'website');
     upsertMeta('meta[name="twitter:title"]', title);
     upsertMeta('meta[name="twitter:description"]', description);
+
+    // Keep structured data aligned with the SPA route currently displayed.
+    const schemaId = 'route-structured-data';
+    let routeSchema = document.getElementById(schemaId) as HTMLScriptElement | null;
+    if (!isKnownRoute) {
+      routeSchema?.remove();
+    } else {
+      const breadcrumbItems: { name: string; url: string }[] = [
+        { name: 'Home', url: window.location.origin + '/' },
+      ];
+
+      if (routePath === '/tools') {
+        breadcrumbItems.push({ name: 'All Tools', url: canonicalUrl });
+      } else if (routePath.startsWith('/tools/')) {
+        breadcrumbItems.push({ name: 'All Tools', url: window.location.origin + '/tools' });
+        breadcrumbItems.push({
+          name: pageMeta?.title.replace(' — UnicornTools', '').replace(' | UnicornTools', '') || 'Image Tool',
+          url: canonicalUrl,
+        });
+      } else if (routePath === '/blog') {
+        breadcrumbItems.push({ name: 'Guides & Tutorials', url: canonicalUrl });
+      } else if (blogPost) {
+        breadcrumbItems.push({ name: 'Guides & Tutorials', url: window.location.origin + '/blog' });
+        breadcrumbItems.push({ name: blogPost.title, url: canonicalUrl });
+      } else if (routePath !== '/') {
+        breadcrumbItems.push({
+          name: pageMeta?.title.replace(' — UnicornTools', '').replace(' | UnicornTools', '') || 'Page',
+          url: canonicalUrl,
+        });
+      }
+
+      const routeStructuredData = {
+        '@context': 'https://schema.org',
+        '@graph': [
+          {
+            '@type': 'WebSite',
+            '@id': window.location.origin + '/#website',
+            name: 'UnicornTools',
+            url: window.location.origin + '/',
+          },
+          {
+            '@type': 'WebPage',
+            '@id': canonicalUrl + '#webpage',
+            url: canonicalUrl,
+            name: title,
+            description,
+            isPartOf: { '@id': window.location.origin + '/#website' },
+          },
+          {
+            '@type': 'BreadcrumbList',
+            itemListElement: breadcrumbItems.map((item, index) => ({
+              '@type': 'ListItem',
+              position: index + 1,
+              name: item.name,
+              item: item.url,
+            })),
+          },
+        ],
+      };
+
+      if (!routeSchema) {
+        routeSchema = document.createElement('script');
+        routeSchema.id = schemaId;
+        routeSchema.type = 'application/ld+json';
+        document.head.appendChild(routeSchema);
+      }
+      routeSchema.textContent = JSON.stringify(routeStructuredData);
+    }
   }, [currentPath]);
 
   const navigate = (path: string) => {
