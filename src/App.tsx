@@ -646,8 +646,105 @@ function AppContent() {
 
     if (currentPath === '/tools/batch-image-compressor') {
       return (
-        <div className="py-8 px-4">
+        <div className="py-8 px-4 space-y-14">
           <BatchCompressor />
+
+          <article className="max-w-4xl mx-auto space-y-10 text-slate-700 dark:text-slate-300">
+            <header className="space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                Free Online Batch Image Compressor
+              </h2>
+              <p className="leading-relaxed">
+                Compress multiple JPG, PNG, and WebP images in one session with UnicornTools. Add several files, choose an output quality and format, and process the queue in your browser. Download completed images individually or collect them into one ZIP archive. Your selected images are processed locally rather than uploaded to a UnicornTools compression server.
+              </p>
+            </header>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Compress multiple images at once
+              </h2>
+              <p className="leading-relaxed">
+                Batch compression is useful when you need to prepare a group of product photos, website assets, blog images, or personal pictures. Instead of selecting and processing each image separately, add multiple supported files to the queue and run the compression process for the batch. The tool processes queued images one by one and shows the result for each file.
+              </p>
+              <p className="leading-relaxed">
+                You can choose a quality setting of 90%, 80%, 70%, or 50%. Higher quality settings generally retain more visual detail and may produce larger files; lower settings can reduce file size further but may introduce more visible compression. The best setting depends on the image and how it will be used, so review the output before publishing or sharing it.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Choose JPEG or WebP output
+              </h2>
+              <p className="leading-relaxed">
+                The batch tool accepts JPG/JPEG, PNG, and WebP source images. You can select JPEG or WebP as the output format for the batch. JPEG is widely supported and often suitable for photographs. WebP can provide efficient compression for websites, but check that the platform or application where you plan to use the images accepts WebP.
+              </p>
+              <p className="leading-relaxed">
+                PNG files can contain transparency. JPEG does not support transparent pixels, so converting a transparent image to JPEG can replace transparent areas with a solid background. Check the downloaded result if transparency or exact appearance matters.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                How to compress images in a batch
+              </h2>
+              <ol className="list-decimal pl-6 space-y-2 leading-relaxed">
+                <li>Select or drag multiple JPG, PNG, or WebP images into the upload area.</li>
+                <li>Choose the output quality that balances file size and visual detail for your needs.</li>
+                <li>Select JPEG or WebP as the output format.</li>
+                <li>Start batch compression and review the status and resulting size shown for each image.</li>
+                <li>Download individual results or use the ZIP option to save all successfully processed images together.</li>
+              </ol>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Download compressed images individually or as a ZIP
+              </h2>
+              <p className="leading-relaxed">
+                When processing finishes, each successful item has its own download option. You can also create a ZIP archive containing the completed outputs, which is convenient when moving a group of optimized images to another folder or project. Files that fail to process are not included in the completed ZIP; review any displayed error and try that image again if needed.
+              </p>
+              <p className="leading-relaxed">
+                The batch summary compares the total original file size with the resulting sizes for the queued items. Actual savings vary by image content, source format, quality setting, and output format. Compression does not guarantee a smaller file for every individual image.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Batch compression, resizing, and format conversion
+              </h2>
+              <p className="leading-relaxed">
+                Batch compression focuses on reducing the file size of several images in one workflow. It is different from resizing, which changes pixel width and height, and format conversion, which changes how an image is encoded. If a website specifies exact dimensions, use the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-resizer">online image resizer</a>. To convert one image between supported formats, use the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-converter">image format converter</a>. For a single image with a specific KB target, try the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-compressor">image compressor</a>.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Frequently asked questions
+              </h2>
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Which image formats can I upload?</h3>
+                  <p className="leading-relaxed">The batch compressor accepts JPG/JPEG, PNG, and WebP images. You can choose JPEG or WebP for the processed output.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Can I download all compressed images together?</h3>
+                  <p className="leading-relaxed">Yes. After at least one image has been processed successfully, use the ZIP download option to package the completed outputs into one archive. You can also download each result separately.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Does batch compression preserve the original image dimensions?</h3>
+                  <p className="leading-relaxed">The batch workflow is for compression and output-format selection, not setting custom pixel dimensions. Use the image resizer if you need to change width or height.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Will every image become smaller?</h3>
+                  <p className="leading-relaxed">Not necessarily. Results depend on the source file, image content, selected quality, and output format. Compare the displayed output size with the original before using the result.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Are my images uploaded to a server?</h3>
+                  <p className="leading-relaxed">The compression operation runs locally in your browser on your device. The selected images are not sent to a UnicornTools compression server for processing.</p>
+                </div>
+              </div>
+            </section>
+          </article>
         </div>
       );
     }
