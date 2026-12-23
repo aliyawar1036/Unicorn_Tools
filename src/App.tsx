@@ -436,8 +436,106 @@ function AppContent() {
 
     if (currentPath === '/tools/image-converter') {
       return (
-        <div className="py-8 px-4">
+        <div className="py-8 px-4 space-y-14">
           <ImageConverter />
+
+          <article className="max-w-4xl mx-auto space-y-10 text-slate-700 dark:text-slate-300">
+            <header className="space-y-3">
+              <h2 className="text-2xl sm:text-3xl font-bold text-slate-900 dark:text-white">
+                Free Online Image Converter
+              </h2>
+              <p className="leading-relaxed">
+                Convert JPG, PNG, and WebP images online with UnicornTools. Choose the output format, preview the converted image, compare its file size, and download the result. Conversion runs locally in your browser, so your selected image is not sent to a UnicornTools processing server.
+              </p>
+            </header>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Convert JPG, PNG, and WebP images
+              </h2>
+              <p className="leading-relaxed">
+                Different image formats suit different uses. JPG (also called JPEG) is widely supported and commonly used for photographs. PNG supports lossless image data and transparent backgrounds, making it useful for logos and interface graphics. WebP is a modern format that supports lossy and lossless compression as well as transparency.
+              </p>
+              <p className="leading-relaxed">
+                Upload a JPG, PNG, or WebP file, then select JPG/JPEG, PNG, or WebP as the target format. The converter creates a preview and shows the converted file size before you download it.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Which image format should you choose?
+              </h2>
+              <ul className="list-disc pl-6 space-y-2 leading-relaxed">
+                <li><strong>JPG / JPEG:</strong> a practical choice for photographs and broad compatibility. JPEG does not support transparent pixels.</li>
+                <li><strong>PNG:</strong> useful for graphics, text, logos, and images where lossless output or transparency matters.</li>
+                <li><strong>WebP:</strong> useful for websites that support it and where a compact image format is desirable. Check compatibility with your destination before uploading.</li>
+              </ul>
+              <p className="leading-relaxed">
+                There is no single best format for every image. Choose based on image content, transparency needs, file size, and the requirements of the website or app where you will use it.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                What happens to transparent backgrounds?
+              </h2>
+              <p className="leading-relaxed">
+                PNG and WebP can preserve alpha transparency. JPEG does not support transparency, so when an image is converted to JPG/JPEG, transparent areas are flattened onto a solid white background. If you need a transparent logo or graphic, choose PNG or WebP instead.
+              </p>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                How to convert an image online
+              </h2>
+              <ol className="list-decimal pl-6 space-y-2 leading-relaxed">
+                <li>Upload a JPG, PNG, or WebP image from your device, or drag the file into the upload area.</li>
+                <li>Choose JPG/JPEG, PNG, or WebP under Target Format.</li>
+                <li>Review the converted image preview, output format, and resulting file size.</li>
+                <li>Download the converted image when the result meets your needs.</li>
+              </ol>
+            </section>
+
+            <section className="space-y-3">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Image conversion and image compression are different
+              </h2>
+              <p className="leading-relaxed">
+                Converting an image changes its file format. It may also change the file size because formats encode image data differently, but conversion does not guarantee a smaller file. Compression specifically aims to reduce file size, while resizing changes pixel dimensions.
+              </p>
+              <p className="leading-relaxed">
+                If you need to meet a maximum upload size, use the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-compressor">online image compressor</a>. If you need different width or height values, use the <a className="text-indigo-600 dark:text-indigo-400 underline" href="/tools/image-resizer">image resizer</a>.
+              </p>
+            </section>
+
+            <section className="space-y-4">
+              <h2 className="text-xl sm:text-2xl font-bold text-slate-900 dark:text-white">
+                Frequently asked questions
+              </h2>
+              <div className="space-y-4">
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Can I convert JPG to PNG or WebP?</h3>
+                  <p className="leading-relaxed">Yes. Upload a JPG/JPEG image and select PNG or WebP as the target format.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Can I convert PNG to JPG?</h3>
+                  <p className="leading-relaxed">Yes. Select JPG/JPEG as the target. Since JPEG does not support transparency, transparent areas are filled with a white background.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Will converting an image always reduce its file size?</h3>
+                  <p className="leading-relaxed">No. The output size depends on the source image, selected format, and how that format encodes the image. Check the converted size shown by the tool.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Does the converter preserve image dimensions?</h3>
+                  <p className="leading-relaxed">The converter changes the image format and displays the output using the source image's pixel dimensions. Use the image resizer if you need to change width or height.</p>
+                </div>
+                <div className="space-y-1">
+                  <h3 className="font-semibold text-slate-900 dark:text-white">Are my images uploaded to a server?</h3>
+                  <p className="leading-relaxed">No. The conversion operation runs locally in your browser on your device rather than sending the selected image to a UnicornTools processing server.</p>
+                </div>
+              </div>
+            </section>
+          </article>
         </div>
       );
     }
