@@ -140,5 +140,205 @@ export const BLOG_POSTS: BlogPost[] = [
       'Check 3: Name your files for SEO before uploading. Avoid generic camera names like "IMG_4920.jpg". Instead, use descriptive, hyphenated file names such as "ceramic-coffee-mug-minimalist.webp". Search engines use file names as contextual signals.',
       'Check 4: Use Batch Compression for galleries. When updating an e-commerce catalog or photo portfolio, use the UnicornTools Batch Image Compressor to process all product shots simultaneously in one browser tab.',
     ],
+  },,
+  {
+    "slug": "how-to-check-image-dimensions-and-file-size",
+    "title": "How to Check Image Dimensions, File Size, and Format Before Uploading",
+    "description": "Learn how to check an image's pixel width, height, file size, aspect ratio, and format—and understand which details an upload form actually checks.",
+    "readTime": "5 min read",
+    "publishedDate": "December 2026",
+    "category": "Image Basics",
+    "content": [
+      "Before uploading a photo to a job application, website, learning platform, or online form, check more than its appearance. The destination may validate the file's size in KB or MB, its pixel dimensions, its format, or a combination of these requirements.",
+      "These measurements describe different properties. File size tells you how much storage the image uses. Pixel dimensions describe its width and height. Aspect ratio describes the relationship between those dimensions, while the file format identifies how the image is encoded."
+    ],
+    "sections": [
+      {
+        "heading": "File size and image dimensions are not the same",
+        "paragraphs": [
+          "An image that is 3000 × 2000 pixels can be saved as a relatively small or large file depending on its format, image content, and compression settings. Conversely, a small image can still have a larger-than-expected file if it contains complex detail or uses an inefficient export setting.",
+          "Changing the file size does not automatically change the pixel dimensions. Compression changes the encoded data; resizing changes the number of pixels. If a form specifies both, you must check both after processing."
+        ]
+      },
+      {
+        "heading": "How to check an image online",
+        "paragraphs": [
+          "Open the UnicornTools Image Size Checker and select a JPG, PNG, or WebP file. The tool reads the image in your browser and displays its file weight, exact byte count, pixel width and height, aspect ratio, format, and megapixels.",
+          "Compare each value with the destination's instructions. For example, a form might require a maximum file size and a square image. A file can satisfy one condition while failing the other."
+        ]
+      },
+      {
+        "heading": "How to fix common image requirement problems",
+        "paragraphs": [
+          "If the file is too large but its dimensions are already correct, use an image compressor and check the downloaded file size. If the dimensions are wrong, use an image resizer and preserve the aspect ratio unless the destination specifically requires a crop.",
+          "If the format is not accepted, convert the image to one of the formats listed by the destination. Do not assume that every website accepts WebP; some forms specifically request JPG or PNG.",
+          "After making changes, inspect the final downloaded file again. Keep the original until the upload has been accepted."
+        ]
+      },
+      {
+        "heading": "A quick pre-upload checklist",
+        "paragraphs": [
+          "Confirm the exact maximum file size, required width and height, accepted file extensions, and whether the image must be square or cropped. Check the final file rather than relying on the settings you selected in a tool.",
+          "Use the Image Size Checker to inspect the file, the Image Resizer to change dimensions, the Image Compressor to reduce file weight, or the Image Converter to change formats."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "How do I check an image's size in KB?",
+        "answer": "Select the file in the UnicornTools Image Size Checker. It reports the file size in readable units and exact bytes."
+      },
+      {
+        "question": "How can I find an image's width and height?",
+        "answer": "The Image Size Checker displays the pixel width and height after you select a supported image."
+      },
+      {
+        "question": "Does reducing image size in KB reduce its dimensions?",
+        "answer": "Not necessarily. File compression and pixel resizing are separate operations."
+      },
+      {
+        "question": "Which image formats can I inspect?",
+        "answer": "The checker supports JPG/JPEG, PNG, and WebP files."
+      },
+      {
+        "question": "Are image dimensions measured in pixels?",
+        "answer": "Yes. Digital image dimensions are normally expressed as pixel width × pixel height."
+      }
+    ]
   },
+  {
+    "slug": "how-to-convert-png-to-jpg-without-surprises",
+    "title": "How to Convert PNG to JPG: Transparency, Quality, and File Size Explained",
+    "description": "A practical guide to converting PNG images to JPG, including what happens to transparent backgrounds and how to check the exported result.",
+    "readTime": "5 min read",
+    "publishedDate": "December 2026",
+    "category": "Format Conversion",
+    "content": [
+      "PNG and JPG are both common image formats, but they are designed for different needs. PNG supports lossless image data and transparency, while JPG is commonly used for photographs and does not support transparent pixels.",
+      "Converting PNG to JPG can be useful when a website accepts JPG uploads or when you want a format commonly used for photos. Before converting, understand what happens to transparent areas and why the resulting file size is not guaranteed to be smaller."
+    ],
+    "sections": [
+      {
+        "heading": "What changes when a PNG becomes a JPG?",
+        "paragraphs": [
+          "JPG uses lossy compression. The conversion can reduce file size, but it may also change fine detail, edges, and color transitions. The amount of visible change depends on the source image and the chosen quality setting.",
+          "JPG does not support an alpha transparency channel. Transparent areas in a PNG therefore need to be filled with a solid background during conversion. In UnicornTools Image Converter, transparent areas are flattened to white when the output is JPEG."
+        ]
+      },
+      {
+        "heading": "How to convert PNG to JPG with UnicornTools",
+        "paragraphs": [
+          "Open the Image Converter and select the PNG file from your device. Choose JPG or JPEG as the output format, review the preview, and download the converted image.",
+          "Open the downloaded file before using it. Check that the background looks correct, important text and edges remain readable, and the file meets the destination's size and format requirements."
+        ]
+      },
+      {
+        "heading": "When should you keep PNG instead?",
+        "paragraphs": [
+          "Keep PNG when you need a transparent background, crisp interface graphics, or lossless preservation of the original pixel data. Logos, diagrams, screenshots, and illustrations with sharp edges may be better suited to PNG.",
+          "For photographs, JPG can be a practical choice when broad compatibility matters. WebP is another option for supported websites, but check the destination's accepted formats before converting."
+        ]
+      },
+      {
+        "heading": "Does converting PNG to JPG always make the file smaller?",
+        "paragraphs": [
+          "No. The output size depends on image dimensions, visual complexity, and the encoder's quality setting. A simple PNG graphic may already be compact, while a photograph saved as PNG may have more room for reduction.",
+          "If the JPG is still too large, use the Image Compressor after conversion. If the destination requires specific pixel dimensions, resize a copy before uploading."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "Can JPG keep a transparent PNG background?",
+        "answer": "No. JPG does not support transparency. Transparent areas must be replaced with a solid color during conversion."
+      },
+      {
+        "question": "What color does UnicornTools use for transparent areas?",
+        "answer": "When converting to JPEG in the UnicornTools Image Converter, transparent areas are flattened to white."
+      },
+      {
+        "question": "Will PNG to JPG reduce file size?",
+        "answer": "It often can for photographic images, but it is not guaranteed. Compare the original and downloaded file sizes."
+      },
+      {
+        "question": "Will converting PNG to JPG reduce quality?",
+        "answer": "JPG uses lossy compression, so some image information can change. Review the result, especially around text and sharp edges."
+      },
+      {
+        "question": "Should I use JPG or PNG for a logo?",
+        "answer": "PNG is usually a better choice when the logo needs transparency or sharp edges. Follow the platform's format requirements."
+      }
+    ]
+  },
+  {
+    "slug": "how-to-compress-images-for-a-website",
+    "title": "How to Compress Images for a Website Without Making Them Look Blurry",
+    "description": "A practical workflow for choosing image dimensions, WebP or JPG output, compression quality, and responsive delivery before publishing a website.",
+    "readTime": "6 min read",
+    "publishedDate": "December 2026",
+    "category": "Website Performance",
+    "content": [
+      "Large image downloads can make a webpage feel slow, especially on mobile connections. Compressing images helps reduce the bytes a browser needs to download, but good website image preparation involves more than choosing the lowest possible quality setting.",
+      "Start with the space where the image will appear. A small card thumbnail does not need the same pixel dimensions as a full-width product photograph. Prepare an appropriately sized version, choose a suitable format, and compare the result at its intended display size."
+    ],
+    "sections": [
+      {
+        "heading": "Start with the dimensions the page actually needs",
+        "paragraphs": [
+          "Check the width at which the image will appear in your page layout and consider high-density screens. Avoid uploading a very large camera original when the page only displays a much smaller image.",
+          "Create an appropriately sized copy while keeping the aspect ratio. If the design needs a different shape, crop intentionally rather than stretching the image."
+        ]
+      },
+      {
+        "heading": "Choose a format for the image content",
+        "paragraphs": [
+          "JPG is widely supported and often practical for photographs. PNG is useful for transparency and graphics with sharp edges. WebP can provide efficient compression and supports transparency, but confirm that your publishing platform and workflow support it.",
+          "There is no single best format for every asset. Compare the visual result and file size, and keep a suitable original so you can export another version later."
+        ]
+      },
+      {
+        "heading": "Adjust quality and inspect the result",
+        "paragraphs": [
+          "Use a moderate quality setting as a starting point, then compare the compressed copy with the original. Look closely at text, product edges, gradients, skin tones, and fine patterns. Lower quality can reduce bytes but may introduce blur, banding, or block-like artifacts.",
+          "Do not chase a universal KB target for every image. A small decorative thumbnail and a detailed product image have different requirements. Choose a file size that is reasonable for its role while preserving the information visitors need."
+        ]
+      },
+      {
+        "heading": "Prepare images for responsive pages",
+        "paragraphs": [
+          "A responsive website can serve different image sizes for different screen widths using responsive image markup such as srcset and sizes. This allows a browser to choose a suitable candidate rather than downloading a desktop-sized asset for every device.",
+          "Set intrinsic width and height attributes so the browser can reserve the correct space before an image loads. This helps prevent unexpected layout shifts. For the largest visible image near the top of a page, prioritize timely loading rather than lazy-loading it by default."
+        ]
+      },
+      {
+        "heading": "A repeatable image preparation workflow",
+        "paragraphs": [
+          "First, identify the image's role and display dimensions. Next, resize a copy if needed, choose JPG, PNG, or WebP based on the content and platform, and compress it. Finally, inspect the image at its intended display size and check its actual file weight.",
+          "For a collection of assets, use the Batch Image Compressor to process multiple files in one session. Use the Image Size Checker to confirm dimensions and file sizes before publishing."
+        ]
+      }
+    ],
+    "faqs": [
+      {
+        "question": "What is a good image file size for a website?",
+        "answer": "There is no universal limit. The appropriate size depends on the image's dimensions, visual detail, placement, and performance budget. Aim for the smallest file that still looks clear in its intended use."
+      },
+      {
+        "question": "Should I use WebP or JPG for website images?",
+        "answer": "WebP can offer efficient compression and transparency support in modern workflows. JPG remains widely compatible and useful for photographs. Check your site's support and compare actual output."
+      },
+      {
+        "question": "Should I resize an image before compressing it?",
+        "answer": "If the source dimensions are much larger than the page needs, resizing first is often a sensible step. Then compress the appropriately sized copy."
+      },
+      {
+        "question": "Does image compression improve SEO?",
+        "answer": "Smaller image downloads can support page performance and user experience, which matter to search. Compression alone does not guarantee higher rankings."
+      },
+      {
+        "question": "Should every image be lazy-loaded?",
+        "answer": "No. Lazy-loading can help offscreen images, but the main image needed immediately when a page opens should not be delayed by default."
+      }
+    ]
+  }
 ];
